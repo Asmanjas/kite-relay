@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kite Auth Relay</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #0d2137;
+      color: #e2e8f0;
+    }
+    .card {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 1rem;
+      background: #1e3a5f;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p>Connecting to Jarvis&hellip;</p>
+  </div>
+  <script>
+    var p = new URLSearchParams(window.location.search);
+    var token = p.get('request_token');
+    var status = p.get('status');
+    if (status === 'success' && token) {
+      window.location.replace(
+        'http://192.168.0.161/api/finance/investments/kite/callback'
+        + '?request_token=' + encodeURIComponent(token)
+        + '&status=success'
+      );
+    } else {
+      document.querySelector('.card').innerHTML =
+        '<h2 style="color:#f87171">&#10007; Auth failed</h2>'
+        + '<p>Status: ' + (status || 'unknown') + '</p>';
+    }
+  </script>
+</body>
+</html>
