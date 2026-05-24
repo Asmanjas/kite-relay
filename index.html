@@ -31,7 +31,7 @@
     var status = p.get('status');
     if (status === 'success' && token) {
       window.location.replace(
-        'http://192.168.0.161:8000/investments/kite/callback'
+        'http://192.168.0.161/api/finance/investments/kite/callback'
         + '?request_token=' + encodeURIComponent(token)
         + '&status=success'
       );
